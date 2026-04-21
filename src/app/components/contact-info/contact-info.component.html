@@ -1,0 +1,61 @@
+<div class="flex flex-col min-h-screen">
+  <main class="flex-1 p-4">
+    <h2 class="text-lg font-medium mb-6">Contact Information</h2>
+
+    <!-- Iframe Container -->
+    <div *ngIf="showIframe" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <div class="bg-white p-4 rounded-lg w-full max-w-md relative">
+        <div id="iframe-wrapper" class="w-full h-[500px]"></div>
+        <button (click)="closeIframe()" class="absolute top-2 right-2 text-gray-500 hover:text-gray-700">
+          <span class="text-xl">×</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="bg-white p-4 rounded shadow mb-4">
+      <h3 class="font-semibold mb-4">Enter your contact information</h3>
+
+      <div *ngIf="errorMessage" 
+           class="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded mb-4">
+        {{ errorMessage }}
+      </div>
+
+      <form [formGroup]="contactForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium mb-2">Email</label>
+          <input 
+            formControlName="email"
+            type="email" 
+            placeholder="your@email.com"
+            class="w-full p-2 border rounded"
+            [class.border-red-500]="contactForm.get('email')?.invalid && contactForm.get('email')?.touched">
+          <span *ngIf="contactForm.get('email')?.invalid && contactForm.get('email')?.touched" 
+                class="text-red-500 text-sm">Please enter a valid email</span>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-2">Phone Number</label>
+          <input 
+            formControlName="phone"
+            type="tel" 
+            placeholder="+1 (555) 000-0000"
+            class="w-full p-2 border rounded"
+            [class.border-red-500]="contactForm.get('phone')?.invalid && contactForm.get('phone')?.touched">
+          <span *ngIf="contactForm.get('phone')?.invalid && contactForm.get('phone')?.touched" 
+                class="text-red-500 text-sm">Phone number is required</span>
+        </div>
+      </form>
+
+      <button 
+        (click)="onSubmit()"
+        [disabled]="!contactForm.valid || isProcessing"
+        class="w-full bg-emerald-700 text-white py-3 rounded-lg mt-6 disabled:opacity-50">
+        {{ isProcessing ? 'Processing...' : 'Continue' }}
+      </button>
+    </div>
+  </main>
+
+  <footer class="p-4 text-center">
+    <img src="assets/images/decor-shop-logo.png" alt="Decor Shop" class="h-8 mx-auto">
+  </footer>
+</div>

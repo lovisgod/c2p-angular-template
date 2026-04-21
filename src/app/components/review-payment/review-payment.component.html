@@ -1,0 +1,91 @@
+<div class="flex flex-col min-h-screen">
+  <header class="flex justify-between items-center p-4 border-b">
+    <h1 class="text-xl font-semibold">Decor Shop</h1>
+    <div class="flex gap-4">
+      <img src="assets/search.png" alt="Search" class="h-6">
+      <img src="assets/cart.png" alt="Cart" class="h-6">
+    </div>
+  </header>
+
+  <main class="flex-1 p-4">
+    <h2 class="text-xl font-semibold mb-6">Review your information</h2>
+
+    <div *ngIf="errorMessage" 
+         class="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded mb-4">
+      {{ errorMessage }}
+    </div>
+
+    <section class="mb-6">
+      <div class="flex items-center gap-4">
+        <img src="assets/wooden-chair.jpg" alt="Wooden Chair" class="w-24 h-24 object-cover rounded">
+        <div class="flex-1">
+          <h3 class="font-medium">Wooden Chair</h3>
+          <p>$149.99</p>
+          <p class="text-gray-600">Quantity: 1</p>
+        </div>
+        <button class="text-emerald-700">Edit</button>
+      </div>
+    </section>
+
+    <section class="mb-6">
+      <div class="border-t pt-4">
+        <div class="flex justify-between mb-2">
+          <span>Tax</span>
+          <span>$5.00</span>
+        </div>
+        <div class="flex justify-between font-semibold">
+          <span>Total</span>
+          <span>$154.99</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <div class="border-b pb-4">
+        <div class="flex justify-between items-start">
+          <div>
+            <h3 class="font-medium mb-1">Contact Information</h3>
+            <p class="text-gray-600">{{ customerDetails?.email || 'customer@email.com' }}</p>
+          </div>
+          <button class="text-emerald-700">Edit</button>
+        </div>
+      </div>
+
+      <div class="border-b pb-4">
+        <div class="flex justify-between items-start">
+          <div>
+            <h3 class="font-medium mb-1">Shipping Information</h3>
+            <p class="text-gray-600">{{ customerDetails?.address || '123 Pine Street, New York, NY 10001' }}</p>
+          </div>
+          <button class="text-emerald-700">Edit</button>
+        </div>
+      </div>
+
+      <div class="border-b pb-4">
+        <div class="flex justify-between items-start">
+          <div>
+            <h3 class="font-medium mb-1">Payment Method</h3>
+            <div class="flex items-center gap-2" *ngIf="checkoutData?.checkoutResponseData?.maskedCard">
+              <img [src]="checkoutData.checkoutResponseData.maskedCard.digitalCardData.artUri" 
+                   [alt]="checkoutData.checkoutResponseData.maskedCard.paymentCardDescriptor" 
+                   class="h-6">
+              <span class="text-gray-600">{{ checkoutData.checkoutResponseData.maskedCard.paymentCardDescriptor }} •••• {{ checkoutData.checkoutResponseData.maskedCard.panLastFour }}</span>
+            </div>
+          </div>
+          <button class="text-emerald-700">Edit</button>
+        </div>
+      </div>
+    </section>
+
+    <button 
+      (click)="processPayment()"
+      [disabled]="isProcessing"
+      class="w-full bg-emerald-700 text-white py-3 rounded-lg mt-6 disabled:opacity-50">
+      {{ isProcessing ? 'Processing...' : 'Pay $154.99' }}
+    </button>
+  </main>
+
+  <footer class="p-4 text-center">
+    <img src="assets/images/decor-shop-logo.png" alt="Decor Shop" class="h-8 mx-auto">
+  </footer>
+</div>

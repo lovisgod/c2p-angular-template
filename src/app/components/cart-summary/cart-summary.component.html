@@ -1,0 +1,69 @@
+<div class="flex flex-col min-h-screen">
+  <header class="flex justify-between items-center p-4 border-b bg-gray-50">
+    <h1 class="text-xl font-semibold">Decor Shop</h1>
+  </header>
+
+  <main class="flex-1 p-4 max-w-md mx-auto w-full">
+    <h2 class="text-lg font-semibold mb-6">Shopping Cart</h2>
+
+    <!-- Initialization Status -->
+    <div *ngIf="isInitializing" class="bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded mb-4">
+      Initializing checkout service...
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="errorMessage" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Cart Items -->
+    <div class="bg-white rounded-lg shadow mb-6">
+      <div *ngFor="let item of cartItems" class="flex items-center p-4 border-b last:border-b-0">
+        <img [src]="item.image" [alt]="item.name" class="w-20 h-20 rounded mr-4 object-cover">
+        <div class="flex-1">
+          <h3 class="font-medium text-lg">{{ item.name }}</h3>
+          <p class="text-gray-600 text-sm">SKU: #{{ item.id }}</p>
+        </div>
+        <div class="text-right">
+          <p class="font-semibold text-lg">${{ item.price.toFixed(2) }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Summary -->
+    <div class="bg-gray-50 rounded-lg p-4 mb-6">
+      <div class="flex justify-between mb-3">
+        <span class="text-gray-600">Subtotal:</span>
+        <span class="font-medium">${{ cartTotal.toFixed(2) }}</span>
+      </div>
+      <div class="flex justify-between mb-3">
+        <span class="text-gray-600">Shipping:</span>
+        <span class="font-medium">$10.00</span>
+      </div>
+      <div class="flex justify-between mb-3">
+        <span class="text-gray-600">Tax:</span>
+        <span class="font-medium">${{ (cartTotal * 0.1).toFixed(2) }}</span>
+      </div>
+      <div class="border-t pt-3 flex justify-between">
+        <span class="font-semibold text-lg">Total:</span>
+        <span class="font-semibold text-lg">${{ (cartTotal + 10 + cartTotal * 0.1).toFixed(2) }}</span>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <button 
+      (click)="onStartCheckout()"
+      [disabled]="isInitializing"
+      class="w-full bg-emerald-700 text-white py-3 rounded-lg font-semibold mb-3 hover:bg-emerald-800 disabled:bg-gray-400 disabled:cursor-not-allowed transition">
+      {{ isInitializing ? 'Initializing...' : 'Pay with Card' }}
+    </button>
+
+    <button class="w-full border-2 border-emerald-700 text-emerald-700 py-3 rounded-lg font-semibold hover:bg-emerald-50 transition">
+      Continue Shopping
+    </button>
+  </main>
+
+  <footer class="p-4 text-center border-t bg-gray-50">
+    <p class="text-sm text-gray-600">Secure checkout powered by Mastercard</p>
+  </footer>
+</div>

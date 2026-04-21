@@ -1,0 +1,93 @@
+<div class="flex flex-col min-h-screen">
+  <main class="flex-1 p-4">
+    <section class="mb-6">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-lg font-medium">Contact Information</h2>
+        <button class="text-emerald-700">Edit</button>
+      </div>
+    </section>
+
+    <section class="mb-6">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-lg font-medium">Shipping Information</h2>
+        <button class="text-emerald-700">Edit</button>
+      </div>
+    </section>
+
+    <section class="mb-6">
+      <h2 class="text-lg font-medium mb-4">Payment Method</h2>
+
+      <div class="border rounded-lg p-4 mb-4">
+        <div class="flex gap-2 mb-4">
+          <img src="assets/images/credit-debit.png" alt="Credit/Debit" class="h-6">
+          <img src="assets/images/mastercard.png" alt="Mastercard" class="h-6">
+        </div>
+
+        <!-- Error Message -->
+        <div *ngIf="errorMessage" 
+             class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+          {{ errorMessage }}
+        </div>
+
+        <!-- Card Form -->
+        <form [formGroup]="paymentForm" class="space-y-4">
+          <div>
+            <input 
+              formControlName="cardNumber"
+              type="text" 
+              placeholder="XXXX XXXX XXXX XXXX"
+              (input)="formatCardNumber($event)"
+              [disabled]="isProcessing"
+              class="w-full p-2 border rounded disabled:bg-gray-100"
+              maxlength="19"
+              [class.border-red-500]="paymentForm.get('cardNumber')?.invalid && paymentForm.get('cardNumber')?.touched"
+            >
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <input 
+              formControlName="expiry"
+              type="text" 
+              placeholder="MM/YY"
+              (input)="formatExpiryDate($event)"
+              [disabled]="isProcessing"
+              class="p-2 border rounded disabled:bg-gray-100"
+              maxlength="5"
+              [class.border-red-500]="paymentForm.get('expiry')?.invalid && paymentForm.get('expiry')?.touched"
+            >
+            <input 
+              formControlName="cvv"
+              type="text" 
+              placeholder="CVV"
+              (input)="formatCVV($event)"
+              [disabled]="isProcessing"
+              class="p-2 border rounded disabled:bg-gray-100"
+              maxlength="3"
+              [class.border-red-500]="paymentForm.get('cvv')?.invalid && paymentForm.get('cvv')?.touched"
+            >
+          </div>
+        </form>
+      </div>
+
+      <div class="flex items-center gap-2 p-4 bg-gray-50 rounded-lg">
+        <img src="assets/images/mastercard-logo.png" alt="Mastercard" class="h-6">
+        <p class="text-sm">Store your information with Mastercard Click to Pay for faster checkout</p>
+      </div>
+    </section>
+
+    <!-- Submit Button -->
+    <button 
+      (click)="onSubmit()"
+      [disabled]="isProcessing || !paymentForm.valid"
+      class="w-full bg-emerald-700 text-white py-3 rounded-lg mb-4 disabled:bg-gray-400 disabled:cursor-not-allowed">
+      {{ isProcessing ? 'Processing...' : 'Continue' }}
+    </button>
+    
+    <button class="w-full text-emerald-700 disabled:text-gray-400" [disabled]="isProcessing">
+      Other payment methods
+    </button>
+  </main>
+
+  <footer class="p-4 text-center">
+    <img src="assets/images/decor-shop-logo.png" alt="Decor Shop" class="h-8 mx-auto">
+  </footer>
+</div>

@@ -1,0 +1,46 @@
+<div class="flex flex-col min-h-screen bg-white">
+  <!-- Iframe Container for Mastercard Checkout & Authentication -->
+  <div id="generic-iframe-container" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white p-4 rounded-lg w-full max-w-md relative">
+      <div id="generic-iframe-wrapper" class="w-full h-[500px]"></div>
+      <button id="close-iframe" class="absolute top-2 right-2 text-gray-500 hover:text-gray-700">
+        <span class="text-xl">×</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="flex-1">
+    <!-- Step 1: Cart Summary -->
+    <app-cart-summary 
+      *ngIf="currentStep === 1"
+      (checkoutStarted)="onCheckoutStarted()">
+    </app-cart-summary>
+
+    <!-- Step 2: Card List -->
+    <app-card-list 
+      *ngIf="currentStep === 2"
+      [initialCards]="cardsFromAuth"
+      (cardSelected)="onCardSelected($event)"
+      (addCardRequested)="onAddCardRequested()">
+    </app-card-list>
+
+    <!-- Step 3: Review Payment -->
+    <app-review-payment 
+      *ngIf="currentStep === 3"
+      (paymentCompleted)="onReviewPaymentSubmit($event)">
+    </app-review-payment>
+
+    <!-- Step 5: Contact Info (for authentication and card retrieval) -->
+    <app-contact-info 
+      *ngIf="currentStep === 5"
+      (contactInfoSubmitted)="onContactInfoSubmitted($event)"
+      (cardsRetrieved)="onCardsRetrieved($event)">
+    </app-contact-info>
+
+    <!-- Step 100: Enter Payment Details (manual card entry) -->
+    <app-enter-payment-details 
+      *ngIf="currentStep === 100"
+      (paymentSubmitted)="onEnterPaymentSubmit($event)">
+    </app-enter-payment-details>
+  </main>
+</div>
